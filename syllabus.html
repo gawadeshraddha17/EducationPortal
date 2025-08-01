@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Semester</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-image: url('front.jpg'); /* Replace with the path to your wallpaper */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #fff;
+        }
+        .form-container {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.7); /* Semi-transparent background */
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+            max-width: 90%;
+            width: 600px;
+        }
+        h2 {
+            margin-bottom: 20px;
+            color: #fff;
+        }
+        .year-section {
+            margin-bottom: 25px;
+        }
+        .year-title {
+            margin-bottom: 10px;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        .semester-boxes {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        .semester-box {
+            background: #007bff;
+            color: #fff;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            text-align: center;
+            white-space: nowrap;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        .semester-box:hover {
+            background: #0056b3;
+        }
+        .semester-box:focus {
+            outline: 2px solid #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Select Your Semester</h2>
+
+        <!-- B.Sc-IT -->
+        <div class="year-section">
+            <div class="year-title">B.Sc-IT</div>
+            <div class="semester-boxes">
+                <div class="semester-box" tabindex="0" onclick="window.location.href='bscit_sem1.html'">B.Sc-IT Sem-1</div>
+                <div class="semester-box" tabindex="0" onclick="window.location.href='bscit_sem2.html'">B.Sc-IT Sem-2</div>
+                <div class="semester-box" tabindex="0" onclick="window.location.href='bscit_sem3.html'">B.Sc-IT Sem-3</div>
+                <div class="semester-box" tabindex="0" onclick="window.location.href='bscit_sem4.html'">B.Sc-IT Sem-4</div>
+                <div class="semester-box" tabindex="0" onclick="window.location.href='bscit_sem5.html'">B.Sc-IT Sem-5</div>
+                <div class="semester-box" tabindex="0" onclick="window.location.href='bscit_sem6.html'">B.Sc-IT Sem-6</div>
+            </div>
+        </div>
+
+        <!-- B.Sc-CS -->
+        <div class="year-section">
+            <div class="year-title">B.Sc-CS</div>
+            <div class="semester-boxes">
+                <div class="semester-box" tabindex="0" onclick="window.location.href='bsccs_sem1.html'">B.Sc-CS Sem-1</div>
+                <div class="semester-box" tabindex="0" onclick="window.location.href='bsccs_sem2.html'">B.Sc-CS Sem-2</div>
+                <div class="semester-box" tabindex="0" onclick="window.location.href='bsccs_sem3.html'">B.Sc-CS Sem-3</div>
+                <div class="semester-box" tabindex="0" onclick="window.location.href='bsccs_sem4.html'">B.Sc-CS Sem-4</div>
+                <div class="semester-box" tabindex="0" onclick="window.location.href='bsccs_sem5.html'">B.Sc-CS Sem-5</div>
+                <div class="semester-box" tabindex="0" onclick="window.location.href='bsccs_sem6.html'">B.Sc-CS Sem-6</div>
+            </div>
+        </div>
+
+        <!-- M.Sc-IT -->
+        <div class="year-section">
+            <div class="year-title">M.Sc-IT</div>
+            <div class="semester-boxes">
+                <div class="semester-box" tabindex="0" onclick="window.location.href='msc_it_sem1.html'">M.Sc-IT Sem-1</div>
+                <div class="semester-box" tabindex="0" onclick="window.location.href='msc_it_sem2.html'">M.Sc-IT Sem-2</div>
+                <div class="semester-box" tabindex="0" onclick="window.location.href='msc_it_sem3.html'">M.Sc-IT Sem-3</div>
+                <div class="semester-box" tabindex="0" onclick="window.location.href='msc_it_sem4.html'">M.Sc-IT Sem-4</div>
+            </div>
+        </div>
+
+        <!-- M.Sc-CS -->
+        <div class="year-section">
+            <div class="year-title">M.Sc-CS</div>
+            <div class="semester-boxes">
+                <div class="semester-box" tabindex="0" onclick="window.location.href='msc_cs_sem1.html'">M.Sc-CS Sem-1</div>
+                <div class="semester-box" tabindex="0" onclick="window.location.href='msc_cs_sem2.html'">M.Sc-CS Sem-2</div>
+                <div class="semester-box" tabindex="0" onclick="window.location.href='msc_cs_sem3.html'">M.Sc-CS Sem-3</div>
+                <div class="semester-box" tabindex="0" onclick="window.location.href='msc_cs_sem4.html'">M.Sc-CS Sem-4</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

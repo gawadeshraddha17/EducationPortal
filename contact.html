@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - SRM IT HUB</title>
+    <style>
+        /* Resetting some default styles */
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            height: 100%;
+            background-color: #f4f4f4;
+        }
+
+        /* Main container */
+        .main {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-image: url('front.jpg'); /* Background image */
+            background-size: cover; /* Make the background cover the entire page */
+            background-position: center; /* Center the background image */
+            background-attachment: fixed; /* Fix the background image while scrolling */
+        }
+
+        /* Navbar styles */
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.5); /* Transparent black overlay */
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .icon h2 {
+            margin: 0;
+        }
+
+        .navbar .menu ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        .navbar .menu ul li {
+            margin: 0 15px;
+        }
+
+        .navbar .menu ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .navbar .search input.srch {
+            padding: 5px;
+            font-size: 14px;
+            border: none;
+            border-radius: 3px;
+        }
+
+        .navbar .search button.btn {
+            padding: 6px 10px;
+            background-color: #007bff;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Content section */
+        .content {
+            padding: 20px;
+            flex-grow: 1;
+            background-color: rgba(255, 255, 255, 0.8); /* Light white background */
+            margin: 20px;
+            border-radius: 8px;
+        }
+
+        .content h1 {
+            font-size: 2em;
+            color: #333;
+        }
+
+        .content p {
+            font-size: 1.1em;
+            color: #555;
+        }
+
+        /* Contact form styles */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            font-size: 1.1em;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .form-group input, .form-group textarea {
+            background-color: white !important; /* Ensure white background */
+            border: 1px solid #ccc;
+            padding: 10px;
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        /* Submit button styles */
+        .btn {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main">
+        <!-- Navbar -->
+        <div class="navbar">
+            <div class="icon">
+                <h2 class="logo">SRM IT HUB</h2>
+            </div>
+            <div class="menu">
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="syllabus.html">SYLLABUS</a></li>
+                    <li><a href="resources.html">RESOURCES</a></li>
+                    <li><a href="login.html">LOGIN</a></li>
+                    <li><a href="registration.html">REGISTRATION</a></li>
+                    <li><a href="logout.html">LOGOUT</a></li>
+                    <li><a href="contact.html">CONTACT</a></li>
+                </ul>
+            </div>
+            <div class="search">
+                <input class="srch" type="search" name="" placeholder="Type to search">
+                <button class="btn">Search</button>
+            </div>
+        </div>
+
+        <!-- Content Section -->
+        <div class="content">
+            <h1>Contact Us</h1>
+            <p>If you have any questions or feedback, feel free to reach out to us!</p>
+
+            <!-- Contact Form -->
+            <form action="submit_contact_form.php" method="POST">
+                <div class="form-group">
+                    <label for="name">Full Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" name="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" placeholder="Your Message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 SRM IT HUB | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>

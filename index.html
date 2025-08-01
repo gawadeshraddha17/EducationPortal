@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT & CS Department - SRM College</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="https://unpkg.com/ionicons@5.4.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.4.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+    <div class="main">
+        <!-- Navbar -->
+        <div class="navbar">
+            <div class="icon">
+                <h2 class="logo">SRM IT & CS HUB</h2>
+            </div>
+
+            <div class="menu">
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="syllabus.html">SYLLABUS</a></li>
+                    <li><a href="test.html">TEST</a></li>
+                    <li><a href="login.html">LOGIN</a></li>
+                    <li><a href="registration.html">REGISTRATION</a></li>
+                    <li><a href="logout.php">LOGOUT</a></li>
+                </ul>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search">
+                <input class="srch" type="search" id="searchInput" placeholder="Type to search">
+                <button class="btn" onclick="performSearch()">Search</button>
+            </div>
+
+            <!-- User Profile Icon -->
+            <div class="user-profile" onclick="toggleDropdown()">
+                <img src="profile.jpg" alt="User">
+                <div class="profile-dropdown" id="profileDropdown">
+                    <p id="userName">Loading...</p>
+                    <p id="userEmail">Loading...</p>
+                    <a href="profile.php">Profile</a>
+                    <a href="logout.php">Logout</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Section -->
+        <div class="content">
+            <h1>About the IT & CS Department</h1>
+            <p class="par">
+                <b>
+                    Welcome to the IT & CS Department at SRM College. Our mission is to empower students 
+                    with knowledge and skills in Information Technology and Computer Science. 
+                    With a focus on cutting-edge technologies and research-driven learning, we ensure our 
+                    students are ready for industry and academic challenges.
+                </b>
+            </p>
+
+            <a href="registration.html">
+                <button class="cn">JOIN US</button>
+            </a>
+        </div>
+    </div>
+
+    <!-- JavaScript for Search & User Profile -->
+    <script>
+        function performSearch() {
+            let query = document.getElementById("searchInput").value.trim().toLowerCase();
+    
+            const pages = {
+                "home": "index.html",
+                "about": "about.html",
+                "syllabus": "syllabus.html",
+                "login": "login.html",
+                "registration": "registration.html",
+                "logout": "logout.php"
+            };
+    
+            let foundPage = Object.keys(pages).find(key => key.includes(query));
+    
+            if (foundPage) {
+                window.location.href = pages[foundPage];
+            } else {
+                alert("❌ No results found for: " + query);
+            }
+        }
+
+        function toggleDropdown() {
+            let dropdown = document.getElementById("profileDropdown");
+            dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            fetch("get_user_info.php")
+                .then(response => response.json())
+                .then(data => {
+                    if (data.logged_in) {
+                        document.getElementById("userName").textContent = data.username;
+                        document.getElementById("userEmail").textContent = data.email;
+                    } else {
+                        document.querySelector(".user-profile").style.display = "none";
+                    }
+                });
+        });
+
+        document.addEventListener("click", function (event) {
+            let dropdown = document.getElementById("profileDropdown");
+            if (!event.target.closest(".user-profile")) {
+                dropdown.style.display = "none";
+            }
+        });
+    </script>
+</body>
+</html>

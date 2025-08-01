@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview MCQ Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('front.jpg');
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 800px;
+            margin: auto;
+            margin-top: 50px;
+            overflow-y: auto;
+            max-height: 80vh;
+        }
+        .question {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .options label {
+            display: block;
+            cursor: pointer;
+        }
+        .btn {
+            background: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .correct { color: #0f0; }
+        .incorrect { color: #f00; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>MCQ Test</h1>
+        <form id="quizForm">
+            <div id="quiz"></div>
+            <button type="button" class="btn" onclick="submitQuiz()">Submit</button>
+        </form>
+        <h3 id="result"></h3>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "What is the output of print(2 ** 3) in Python?", options: ["6", "8", "9", "16"], correct: 1 },
+            { q: "Which data structure follows LIFO?", options: ["Queue", "Array", "Stack", "Linked List"], correct: 2 },
+            { q: "What is 8-bit binary of decimal 13?", options: ["00001101", "11000011", "00001110", "10100001"], correct: 0 },
+            { q: "Which protocol is used for secure HTTP connection?", options: ["FTP", "HTTPS", "TCP", "UDP"], correct: 1 },
+            { q: "Which SQL command is used to fetch data?", options: ["UPDATE", "DELETE", "SELECT", "INSERT"], correct: 2 },
+            { q: "How is memory allocated for an array in C?", options: ["Heap", "Stack", "Both Heap & Stack", "None of the above"], correct: 1 },
+            { q: "Which of the following is an example of a linear data structure?", options: ["Graph", "Tree", "Stack", "Hash Table"], correct: 2 },
+            { q: "What does ACID stand for in databases?", options: ["Atomicity, Consistency, Isolation, Durability", "Attribute, Class, Index, Data", "Access, Control, Integrity, Data", "None of the above"], correct: 0 },
+            { q: "What is the default port for MySQL?", options: ["1433", "1521", "3306", "5432"], correct: 2 },
+            { q: "What type of SQL join returns only matching records from both tables?", options: ["INNER JOIN", "LEFT JOIN", "RIGHT JOIN", "FULL JOIN"], correct: 0 },
+            { q: "What is the primary key used for?", options: ["To allow duplicate entries", "To uniquely identify records", "To create a foreign key", "None of the above"], correct: 1 },
+            { q: "What is normalization in databases?", options: ["Reducing redundancy", "Increasing storage", "Making the database unstructured", "None of the above"], correct: 0 },
+            { q: "What is the main function of an operating system?", options: ["Manage hardware", "Manage software", "Manage resources", "All of the above"], correct: 3 },
+            { q: "What is the purpose of a kernel?", options: ["User interface", "Manages CPU and memory", "Handles database transactions", "Compiles code"], correct: 1 },
+            { q: "What is a deadlock in an OS?", options: ["Infinite loop", "A process waiting for a resource", "Multiple processes waiting for resources indefinitely", "A process that never terminates"], correct: 2 },
+            { q: "What is virtual memory?", options: ["Memory on the CPU", "Memory created by swapping disk space", "Cache memory", "None of the above"], correct: 1 },
+            { q: "Which scheduling algorithm is used by Windows OS?", options: ["Round Robin", "Multilevel Queue", "Priority Scheduling", "Hybrid Scheduling"], correct: 3 },
+            { q: "Which of these is a network topology?", options: ["Star", "Bus", "Mesh", "All of the above"], correct: 3 },
+            { q: "What is an IP address?", options: ["A hardware address", "A unique identifier for a device on a network", "A security protocol", " None of the above"], correct: 1 },
+            { q: "What protocol does email use for sending messages?", options: ["FTP", "SMTP", "POP3", "IMAP"], correct: 1 },
+            { q: "What is the default port number for HTTPS?", options: ["80", "8080", "443", "23"], correct: 2 },
+            { q: "What is a firewall?", options: ["A hardware component", " A software security measure", "Both hardware and software", "None of the above"], correct: 2 },
+            { q: "What is the best-case time complexity of Merge Sort?", options: ["O(n)", "O(log n)", " O(n log n)", "O(n²)"], correct: 2 },
+            { q: "Which searching algorithm is faster in sorted arrays?", options: [" Linear Search", "Binary Search", "Bubble Sort", "DFS"], correct: 1 },
+            { q: "What does HTML stand for?", options: [" Hyper Transfer Markup Language", "HyperText Markup Language", "High Text Machine Learning", "None of the above"], correct: 1 },
+            { q: "Which of the following is a NoSQL database?", options: ["MySQL", "PostgreSQL", "MongoDB", "Oracle"], correct: 2 },
+            { q: "What is the full form of JSON?", options: ["Java Simple Object Notation", "JavaScript Object Notation", "Java Secure Object Name", " None of the above"], correct: 1 },
+            { q: "What does CSS stand for?", options: ["Common Style Sheets", "Computer Style Sheets", " Cascading Style Sheets", "None of the above"], correct: 2 },
+            { q: "What is the primary purpose of an API?", options: [" Store data permanently", "Facilitate communication between software applications", "Execute system commands", "Control hardware components"], correct: 1 },
+            { q: "Which of the following is a version control system?", options: ["Git", "SQL", "HTTP", "XML"], correct: 0 }
+        ];
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+        function loadQuiz() {
+            let quizHTML = "";
+            questions.forEach((q, index) => {
+                quizHTML += `<div class='question'>
+                    <p><strong>${index + 1}. ${q.q}</strong></p>
+                    <div class='options'>
+                        ${q.options.map((opt, i) => `
+                            <label>
+                                <input type='radio' name='q${index}' value='${i}'> ${opt}
+                            </label>
+                        `).join('')}
+                    </div>
+                    <p id='result${index}'></p>
+                </div>`;
+            });
+            document.getElementById("quiz").innerHTML = quizHTML;
+        }
+
+        function submitQuiz() {
+            let correctCount = 0;
+            let incorrectCount = 0;
+            
+            questions.forEach((q, index) => {
+                const selected = document.querySelector(`input[name='q${index}']:checked`);
+                if (selected) {
+                    if (parseInt(selected.value) === q.correct) {
+                        correctCount++;
+                        document.getElementById(`result${index}`).innerHTML = "Correct";
+                        document.getElementById(`result${index}`).className = "correct";
+                    } else {
+                        incorrectCount++;
+                        document.getElementById(`result${index}`).innerHTML = "Incorrect. Correct answer: " + q.options[q.correct];
+                        document.getElementById(`result${index}`).className = "incorrect";
+                    }
+                } else {
+                    incorrectCount++;
+                    document.getElementById(`result${index}`).innerHTML = "No answer selected. Correct answer: " + q.options[q.correct];
+                    document.getElementById(`result${index}`).className = "incorrect";
+                }
+            });
+            
+            document.getElementById("result").innerHTML = `Correct: ${correctCount}, Incorrect: ${incorrectCount}`;
+        }
+        shuffleArray(questions);
+        window.onload = loadQuiz;
+    </script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webpage Design - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="main">
+        <div class="navbar">
+            <div class="icon">
+                <h2 class="logo">IT Department</h2>
+            </div>
+
+            <div class="menu">
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="syllabus.html">SYLLABUS</a></li>
+                    <li><a href="test.html">TEST</a></li>
+                    <li><a href="login.html">LOGIN</a></li>
+                    <li><a href="registration.html">REGISTRATION</a></li>
+                    <!-- Logout should be displayed only when logged in, remove it for now -->
+                    <!-- <li><a href="logout.html">LOGOUT</a></li> -->
+                </ul>
+            </div>
+
+            <div class="search">
+                <input class="srch" type="search" name="search" placeholder="Type to text">
+                <a href="#"> <button class="btn">Search</button></a>
+            </div>
+        </div>
+
+        <div class="content">
+            <section class="form">
+                <h2>Login Here</h2>
+                <form action="login.php" method="POST">
+                    <div class="form-group">
+                        <label for="email">Enter Email Here</label>
+                        <input type="email" name="email" id="email" placeholder="Enter Email Here" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Enter Password Here</label>
+                        <input type="password" name="password" id="password" placeholder="Enter Password Here" required>
+                    </div>
+                    <button class="btnn" type="submit">Login</button>
+                </form>                
+                <p class="link">Don't have an account? <br>
+                    <a href="registration.html">Sign up</a> here
+                </p>
+
+                <p class="liw">Log in with</p>
+
+                <div class="icons">
+                    <a href="https://www.facebook.com/"><ion-icon name="logo-facebook"></ion-icon></a>
+                    <a href="https://www.instagram.com/"><ion-icon name="logo-instagram"></ion-icon></a>
+                    <a href="https://www.twitter.com/"><ion-icon name="logo-twitter"></ion-icon></a>
+                    <a href="https://www.google.com/"><ion-icon name="logo-google"></ion-icon></a>
+                    <a href="https://www.skype.com/"><ion-icon name="logo-skype"></ion-icon></a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script type="module" src="https://unpkg.com/ionicons@5.4.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule="" src="https://unpkg.com/ionicons@5.4.0/dist/ionicons/ionicons.js"></script>
+
+</body>
+
+</html>
